@@ -199,5 +199,23 @@ footer{
  © 2026 TaskPilot Digital · Built for business growth
 </footer>
 
+<script>
+(function () {
+  const service = new URLSearchParams(window.location.search).get("service");
+
+  if (!service) return;
+
+  const form = document.querySelector(".tally-frame");
+
+  if (!form) return;
+
+  const tallyUrl = new URL(form.src);
+
+  tallyUrl.searchParams.set("service", service);
+
+  form.src = tallyUrl.toString();
+})();
+</script>
+
 </body>
 </html>
